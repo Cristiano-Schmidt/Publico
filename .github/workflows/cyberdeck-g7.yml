@@ -1,0 +1,38 @@
+name: Build Cyberdeck G7 APKs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Cyberdeck-G7/**'
+      - '.github/workflows/cyberdeck-g7.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Cyberdeck-G7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Compile debug APKs
+        run: gradle --no-daemon :app:assembleMateDebug :app:assembleXfceDebug
+      - name: Name APKs
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/mate/debug/app-mate-debug.apk out/Cyberdeck_MATE_CPU.apk
+          cp app/build/outputs/apk/xfce/debug/app-xfce-debug.apk out/Cyberdeck_XFCE.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cyberdeck-G7-APKs
+          path: Cyberdeck-G7/out/*.apk
+          retention-days: 30
