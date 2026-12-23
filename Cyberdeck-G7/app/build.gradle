@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'br.com.cyberdeck.g7'
+    compileSdk 35
+    defaultConfig {
+        minSdk 26
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+    flavorDimensions 'environment'
+    productFlavors {
+        mate {
+            dimension 'environment'
+            applicationId 'br.com.cyberdeck.g7.mate'
+            resValue 'string', 'app_name', 'MATE CPU'
+            buildConfigField 'String', 'SWITCH_MODE', '"mate"'
+        }
+        xfce {
+            dimension 'environment'
+            applicationId 'br.com.cyberdeck.g7.xfce'
+            resValue 'string', 'app_name', 'XFCE Linux'
+            buildConfigField 'String', 'SWITCH_MODE', '"xfce"'
+        }
+    }
+    buildFeatures { buildConfig true }
+}
